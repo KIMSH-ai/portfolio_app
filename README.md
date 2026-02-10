@@ -1,36 +1,245 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+개인 포트폴리오 웹사이트 기능 명세서
+1. 프로젝트 개요
+1.1 목적
 
-## Getting Started
+개인 포트폴리오를 효과적으로 소개하는 1페이지(Single Page) 웹사이트 구축
 
-First, run the development server:
+1.2 기술 스택 (권장)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+HTML5, CSS3, JavaScript (ES6+)
+반응형 디자인 (Mobile First)
+크로스 브라우징 지원 (Chrome, Safari, Firefox, Edge 최신 버전)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. 페이지 구조
+2.1 전체 레이아웃
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+타입: Single Page Application (SPA)
+스크롤: Smooth Scrolling 적용
+네비게이션: 고정형(Sticky) 상단 네비게이션 바
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+3. 섹션별 기능 명세
+3.1 헤더 & 네비게이션
+기능 요구사항
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+페이지 최상단 고정 (Sticky Header)
+스크롤 시 배경색 변경 효과
+네비게이션 메뉴 항목: Home, About, Skills, Projects, Experience, Contact
+각 메뉴 클릭 시 해당 섹션으로 부드러운 스크롤 이동
+현재 보고 있는 섹션 하이라이트 표시
+모바일: 햄버거 메뉴로 전환
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+디자인 요소
 
-## Deploy on Vercel
+로고 또는 이름 좌측 배치
+메뉴 우측 배치
+투명 → 반투명 배경 전환 (스크롤 시)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3.2 Hero 섹션 (메인 인트로)
+기능 요구사항
+
+전체 화면 높이(100vh) 구성
+타이핑 효과가 있는 직업/역할 텍스트
+CTA 버튼 2개: "프로젝트 보기", "연락하기"
+하단 스크롤 다운 아이콘 (애니메이션)
+
+콘텐츠 요소
+
+이름/타이틀
+직업/전문분야 (타이핑 애니메이션)
+간단한 소개 문구
+프로필 이미지 (선택사항)
+소셜 미디어 아이콘 링크
+
+
+3.3 About 섹션
+기능 요구사항
+
+스크롤 인터랙션 (Fade-in, Slide-in 효과)
+2단 레이아웃: 프로필 이미지 + 소개 텍스트
+
+콘텐츠 요소
+
+프로필 사진
+자기소개 텍스트 (3-5 문단)
+주요 정보 카드
+
+경력 연차
+완료 프로젝트 수
+전문 분야
+
+
+이력서 다운로드 버튼
+
+
+3.4 Skills 섹션
+기능 요구사항
+
+스킬별 프로그레스 바 또는 레이팅 표시
+호버 시 상세 설명 툴팁
+카테고리별 그룹핑
+애니메이션: 화면 진입 시 프로그레스 바 증가 효과
+
+콘텐츠 구조
+
+기술 스택 카테고리
+
+Frontend
+Backend
+Tools & Others
+
+
+각 스킬별 숙련도 표시 (%, 별점, 또는 레벨)
+아이콘 + 텍스트 조합
+
+
+3.5 Projects 섹션
+기능 요구사항
+
+그리드 레이아웃 (데스크탑 3열, 태블릿 2열, 모바일 1열)
+프로젝트 카드 호버 효과
+필터링 기능 (전체/카테고리별)
+모달 또는 상세 페이지 연결
+이미지 Lazy Loading
+
+프로젝트 카드 구성
+
+썸네일 이미지
+프로젝트 제목
+간단한 설명 (1-2줄)
+사용 기술 태그
+링크 버튼: Live Demo, GitHub, 상세보기
+
+모달/상세보기 포함 내용
+
+프로젝트 상세 설명
+주요 기능
+기술 스택
+역할 및 기여도
+스크린샷 슬라이더
+외부 링크
+
+
+3.6 Experience/Timeline 섹션
+기능 요구사항
+
+타임라인 레이아웃 (수직 또는 가로)
+스크롤 애니메이션
+탭 전환 기능 (경력/학력/자격증)
+
+콘텐츠 요소
+
+회사/기관명
+직위/역할
+기간
+주요 업무 및 성과
+로고 이미지 (선택)
+
+
+3.7 Contact 섹션
+기능 요구사항
+
+연락처 정보 표시
+문의 폼
+
+이름 (필수)
+이메일 (필수, 유효성 검증)
+제목 (필수)
+메시지 (필수, 최소 10자)
+전송 버튼
+
+
+폼 제출 시 유효성 검사
+제출 완료 메시지 표시
+소셜 미디어 링크
+
+연락 방법
+
+이메일 주소
+전화번호 (선택)
+위치 정보
+LinkedIn, GitHub, 기타 SNS 아이콘 링크
+
+
+3.8 Footer
+기능 요구사항
+
+심플한 디자인
+Top 버튼 (클릭 시 페이지 최상단 이동)
+
+콘텐츠 요소
+
+저작권 정보
+빠른 링크 메뉴
+소셜 미디어 아이콘
+마지막 업데이트 날짜 (선택)
+
+
+4. 공통 기능 요구사항
+4.1 반응형 디자인
+
+Breakpoints
+
+Mobile: 320px ~ 767px
+Tablet: 768px ~ 1023px
+Desktop: 1024px 이상
+
+
+
+4.2 애니메이션 & 인터랙션
+
+Scroll-triggered animations
+Smooth scrolling
+Hover effects
+Loading animations
+Page transition effects
+
+4.3 성능 최적화
+
+이미지 최적화 (WebP 포맷 사용 권장)
+Lazy Loading
+코드 압축 (Minify)
+브라우저 캐싱 활용
+
+4.4 SEO & 접근성
+
+Semantic HTML 사용
+Meta tags 설정
+Open Graph 태그
+Alt 텍스트 모든 이미지에 적용
+ARIA 레이블 적용
+키보드 네비게이션 지원
+
+4.5 다크모드 (선택사항)
+
+토글 스위치
+시스템 테마 감지
+선택 사항 로컬 스토리지 저장
+
+
+5. 브라우저 호환성
+
+Chrome (최신 버전)
+Firefox (최신 버전)
+Safari (최신 버전)
+Edge (최신 버전)
+모바일 브라우저 (iOS Safari, Chrome Mobile)
+
+
+6. 제출물
+
+완성된 웹사이트 (HTML, CSS, JS 파일)
+이미지 및 에셋 폴더
+README.md (실행 방법, 기술 스택)
+반응형 테스트 결과 문서
+
+
+7. 참고사항
+
+폰트: Google Fonts 사용 권장
+아이콘: Font Awesome 또는 SVG 아이콘 사용
+색상: 브랜드 컬러 3-4가지로 통일
+전체적인 톤앤매너: 모던하고 미니멀한 디자인
+로딩 속도: 3초 이내 초기 로딩 완료
